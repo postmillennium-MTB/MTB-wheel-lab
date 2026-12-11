@@ -1,18 +1,17 @@
 // Loads the hub catalogue from the app's own source file, so the regression
 // never keeps a second copy of hub dimensions that could drift from the app.
 //
-// Source of truth: src/data.js inside wheel-lab-source.zip (repo root). The
-// zip is read in place with `unzip -p` -- nothing is extracted to disk.
+// Source of truth: src/data.js at the repo root, read in place.
 // data.js is a plain ES module with no imports, so stripping the `export`
 // keywords and evaluating it is enough; if it ever gains an import, the
 // check below fails loudly rather than silently returning a stale list.
-const { execFileSync } = require('child_process');
+const fs = require('fs');
 const path = require('path');
 
-const ZIP_PATH = path.join(__dirname, '..', '..', 'wheel-lab-source.zip');
+const DATA_PATH = path.join(__dirname, '..', '..', 'src', 'data.js');
 const DATA_ENTRY = 'src/data.js';
 
-const source = execFileSync('unzip', ['-p', ZIP_PATH, DATA_ENTRY], { encoding: 'utf8' });
+const source = fs.readFileSync(DATA_PATH, 'utf8');
 if (/^\s*import\s/m.test(source)) {
   throw new Error(`${DATA_ENTRY} now has an import; hubs.js can no longer evaluate it standalone.`);
 }

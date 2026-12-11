@@ -1,19 +1,18 @@
 # CLAUDE.md
 
 Guidance for Claude Code sessions working in this repository (the Wheel
-Strength Lab). See `README.md` for how the app is built: the source lives in
-`wheel-lab-source.zip`, and `index.html` must match a fresh build of it.
+Strength Lab). See `README.md` for how the app is built: the source is in
+`src/`, `build.js` and `package.json`, and `index.html` is a build of it.
 
 The wheel-strength math comes from Matthew Ford's Mode Matrix method via
 `wheel-physics-core`; credit him whenever this tool's numbers are used.
 
 ## Working rules
 
-- **Source and built file change together.** Edit inside
-  `wheel-lab-source.zip` (including its own `README.md`, which is the same
-  file as the root `README.md`: keep the two identical), rebuild, and commit
-  the new `index.html` in the same change. CI fails if `index.html` is not
-  byte-for-byte a fresh build of the zip.
+- **Edit the source, not index.html.** Change files in `src/` (and
+  `test/`), run `npm run test:all`, and commit. On `main`, CI rebuilds
+  `index.html` and commits it, so a source change needs no hand-built file.
+  Never hand-edit `index.html`: the next build overwrites it.
 - **Don't edit the physics here.** New or changed math goes into
   `wheel-physics-core` first, validated against Ford's `bike-wheel-calc`
   there; then move the commit pin in `package.json` and run

@@ -4,10 +4,10 @@
 const { calc } = require('wheel-physics-core');
 
 // ---------------------------------------------------------------------
-// Hub catalogue -- NOT defined here. The app's own src/data.js (inside
-// wheel-lab-source.zip) is the single source of truth; hubs.js reads it
-// from there so the app and this regression can never disagree about a
-// hub's dimensions. To change a hub, edit src/data.js in the archive.
+// Hub catalogue -- NOT defined here. The app's own src/data.js (repo
+// root) is the single source of truth; hubs.js reads it from there so
+// the app and this regression can never disagree about a hub's
+// dimensions. To change a hub, edit src/data.js.
 // ---------------------------------------------------------------------
 const { ALL_HUBS } = require('./hubs');
 

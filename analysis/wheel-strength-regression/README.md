@@ -176,9 +176,9 @@ explorer does not (see the guardrail note above).
 ## Running it
 
 **Hub dimensions are not stored here.** `hubs.js` reads `HUBS_148` and
-`HUBS_157` straight out of the app's `src/data.js` inside
-`wheel-lab-source.zip` (repo root), so there is one hub list for the whole
-repo. To change a hub, edit it in the archive; never in this folder.
+`HUBS_157` straight out of the app's `src/data.js` (repo root), so there is
+one hub list for the whole repo. To change a hub, edit it there; never in
+this folder.
 
 `explorer.html` carries an embedded copy of the 2,400 rows and the per-hub
 geometry lookup, because it has to run as a standalone page. Those two
@@ -193,9 +193,6 @@ node build_dataset.js > dataset.json
 pip install numpy pandas statsmodels
 python3 regression.py       # also writes wheel_strength_dataset.csv
 ```
-
-Requires `unzip` on the PATH (preinstalled on macOS, most Linux, and the
-CI runner).
 
 `regression.py` prints the raw-unit OLS summary (cluster-robust SEs by
 hub), standardized (z-scored) betas with p-values, VIF per predictor, and
