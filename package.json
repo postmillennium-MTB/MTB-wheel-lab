@@ -1,0 +1,23 @@
+{
+  "name": "mtb-wheel-lab",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Wheel Strength Lab - 148mm Boost vs 157mm Super Boost comparison tool",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/physics.test.js",
+    "test:smoke": "node test/smoke.test.js",
+    "test:all": "npm run build && npm test && npm run test:smoke"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "2.15.4",
+    "wheel-physics-core": "github:postmillennium-MTB/wheel-physics-core#4aff90a578b078c2dcdd88e8be842f1a74c0ed3b"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "jsdom": "^30.0.1"
+  }
+}
