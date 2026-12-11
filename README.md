@@ -129,10 +129,22 @@ and 130.0 N/mm, F_rad 196 and 209 kgf, at 29–33% of buckling tension.
 Since November 12, 2026 the default build is the one the 148 vs 157 widget
 opens on, so a reader moving between the two tools sees the same wheel: the
 CK Centerlock pair, 29", 32 spokes, 120 kgf drive-side tension. It reads
-F_lat 42.5 and 50.9 kgf, K_lat 119.9 and 149.3 N/mm, F_rad 211 and 226 kgf. The SIMULATION tab's
+F_lat 43.9 and 52.5 kgf, K_lat 130.2 and 161.8 N/mm, F_rad 214 and 228 kgf. The SIMULATION tab's
 illustrative ride loads were rescaled with the rim change (see
 `RIDE_LOAD_SCALE` in `src/data.js`) so they keep the same relation to the
 default build's lateral strength.
+
+**Rim radius.** The spokes and the rim beam sit at R = ERD/2 + 3.5 mm, 306 mm
+on a 29" wheel. That is the radius Matthew Ford's own wheel simulator uses
+for a 622 mm rim; his thesis research wheel, a 700C Sun-Ringle CR18, is
+304 mm (Ford 2018, Appendix B, Table B.1). Until December 11, 2026 it was
+ERD/2 + 11 mm (313.5 mm at 29"), cited to "Ford §3.2", which is his acoustic
+test procedure and gives no such figure; 313.5 mm is also outside a 29" rim's
+311 mm bead seat. The correction raised K_lat about 8%, buckling tension
+about 5% and F_lat 3 to 4% for every hub (the default build above read
+F_lat 42.5 and 50.9 kgf, K_lat 119.9 and 149.3 N/mm before it). Tension
+balance and the 148 vs 157 gaps barely moved. `RIDE_LOAD_SCALE` was left as
+it was, so the scripted rides sit a little further under both lines.
 
 ### Effective rim diameter by wheel size
 
@@ -152,7 +164,7 @@ differ by a few millimetres (the two 29" figures above are 6 mm apart, which
 moves F_lat about 1.3% and lateral stiffness about 3%). Until November 2026
 the table read 534 / 559 / 600 / 667 mm with no source recorded.
 
-Across the 30 hubs in the catalogue (`src/data.js`) at standard build conditions (29 in, 32H, 2.0 mm spokes, 100 kgf DS tension, the measured TK540 rim), K_lat ranges from **97.5 to 133.8 N/mm for 148** builds and **112.5 to 163.4 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
+Across the 30 hubs in the catalogue (`src/data.js`) at standard build conditions (29 in, 32H, 2.0 mm spokes, 100 kgf DS tension, the measured TK540 rim), K_lat ranges from **105.9 to 144.8 N/mm for 148** builds and **122.1 to 176.7 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
 
 ### Does the ratio change with wheel size (27.5" vs 29")?
 
@@ -160,12 +172,12 @@ Yes, but only very slightly — wheel size is a minor, second-order effect on th
 
 | Hub | 26" | 27.5" | 29" | 32" | spread |
 |---|---|---|---|---|---|
-| CK Centerlock 157x12 | 71.85% | 71.81% | 71.77% | 71.73% | 0.12 pp |
-| Project 321 G3 157x12 | 83.24% | 83.21% | 83.18% | 83.15% | 0.09 pp |
-| DMR Zone Centerlock 148x12 | 55.64% | 55.60% | 55.56% | 55.52% | 0.12 pp |
+| CK Centerlock 157x12 | 71.87% | 71.83% | 71.78% | 71.74% | 0.13 pp |
+| Project 321 G3 157x12 | 83.25% | 83.22% | 83.19% | 83.16% | 0.09 pp |
+| DMR Zone Centerlock 148x12 | 55.66% | 55.62% | 55.58% | 55.53% | 0.13 pp |
 
-(32H, 2.0 mm spokes, 100 kgf DS, re-run 2026-11-11 with the sourced ERDs
-on wheel-physics-core `1a8109f`. Project 321 G3 157x12 reads higher than the 81.6% this table
+(32H, 2.0 mm spokes, 100 kgf DS, sourced ERDs, re-run 2026-12-11 with the
+rim radius at ERD/2 + 3.5 mm. Project 321 G3 157x12 reads higher than the 81.6% this table
 showed before the October 2026 correction to that hub's offsets.)
 
 So going from 27.5" to 29" moves the ratio by roughly 0.04 percentage points — essentially nothing next to the tens-of-points spread you see just from switching hubs. The mechanism is real (larger wheel radius → both spoke bracing angles shrink slightly, and they don't shrink at exactly the same rate when the two flanges differ in offset or PCD, so the ratio drifts a hair), but it's swamped by hub geometry.
@@ -219,8 +231,8 @@ Past that tension the wheel is close enough to buckling that more tension
 lowers lateral strength. Ford's thesis (ch. 5) gives a rule of thumb for this
 optimum, T_opt = 0.5 T_c, from an approximation he describes as rough and
 conservative; the engine's peak for the default builds is nearer 0.65 T_c in
-average-tension terms. On the measured TK540 rim those peaks (233 kgf for the
-default 148 hub, 269 kgf for the 157) lie beyond the slider's 125 kgf, so
+average-tension terms. On the measured TK540 rim those peaks (246 kgf for the
+default 148 hub, 283 kgf for the 157) lie beyond the slider's 125 kgf, so
 the ticks sit off the track and the caption still names both values: across
 the slider's whole range, more tension means more lateral strength. The
 ticks show on the tabs that use the two selected hubs.
