@@ -84,7 +84,7 @@ records why it was replaced. A build at or past its buckling tension has no
 meaningful strength figure, and the COMPARE tab says so instead of showing
 one. With the measured rim below, no hub in the catalogue gets there inside
 the tension slider's range (the closest, a 32" wheel with 36 spokes at
-125 kgf, sits at 50% of its buckling tension), but the guard stays.
+125 kgf, sits at 48% of its buckling tension), but the guard stays.
 
 ### The rim
 
@@ -210,7 +210,7 @@ value on both sides would carry about 20% more total tension than any real
 wheel at that setting. On the Lab's earlier placeholder rim (see "The rim")
 that put the tab's centered wheel at 81% of the rim's buckling tension and
 past its own lateral-strength peak (24.3 kgf at 120 kgf against 26.3 at
-100); on the measured TK540 it would sit at 40%. Either way, dishing it
+100); on the measured TK540 it would sit at 38%. Either way, dishing it
 would change total tension as well as balance. The tab therefore holds the average tension
 constant at 5/6 of the slider value (`symmetryBuild` in `physics.js`): 5/6 is
 the average of a wheel whose non-drive side is at two thirds of its drive
@@ -230,8 +230,8 @@ Past that tension the wheel is close enough to buckling that more tension
 lowers lateral strength. Ford's thesis (ch. 5) gives a rule of thumb for this
 optimum, T_opt = 0.5 T_c, from an approximation he describes as rough and
 conservative; the engine's peak for the default builds is nearer 0.65 T_c in
-average-tension terms. On the measured TK540 rim those peaks (246 kgf for the
-default 148 hub, 283 kgf for the 157) lie beyond the slider's 125 kgf, so
+average-tension terms. On the measured TK540 rim those peaks (247 kgf for the
+default 148 hub, 286 kgf for the 157) lie beyond the slider's 125 kgf, so
 the ticks sit off the track and the caption still names both values: across
 the slider's whole range, more tension means more lateral strength. The
 ticks show on the tabs that use the two selected hubs.
