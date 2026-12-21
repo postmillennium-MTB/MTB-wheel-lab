@@ -165,6 +165,29 @@ the table read 534 / 559 / 600 / 667 mm with no source recorded.
 
 Across the 30 hubs in the catalogue (`src/data.js`) at standard build conditions (29 in, 32H, 2.0 mm spokes, 100 kgf DS tension, the measured TK540 rim), K_lat ranges from **105.9 to 144.8 N/mm for 148** builds and **122.1 to 176.7 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
 
+### Where the hub dimensions come from
+
+For 14 of the 30 hubs, the flange offsets and diameters in `src/data.js` were read from these
+manufacturer documents (the HUB SPECS tab names the source for each hub).
+The other 16 hubs (Onyx, Spank, Project 321, Industry Nine, Hadley, Erase)
+were compiled from manufacturer specifications without the source file being
+recorded. The same table, with notes on each source, is in
+wheel-comparison-widget2's README ("Primary source documents").
+
+| Source | Covers | Link |
+|---|---|---|
+| KOM, *2023v8.0 Hub Spoke Offset, Pitch Circle Diameter and Spoke Seat Offset for KOM Xeno Hubs* | Both KOM Xeno entries | [PDF](https://a57737a1-faee-44f3-9d3e-369eef96078a.filesusr.com/ugd/f3b2d6_b44b975756194f24bea35c5b5da6b68a.pdf?index=true) |
+| Hope Technology, *Pro5 PCD — J-Bend, 2025* | Both Hope Pro5 entries | [PDF](https://www.hopetech.com/webtop/modules/_repository/1/documents/Pro5_PCD_J_Bend_2025.pdf) |
+| DT Swiss, 350 hub data via the DT spoke calculator | Both DT Swiss 350 entries | [spokes-calculator.dtswiss.com](https://spokes-calculator.dtswiss.com) |
+| DMR Bikes, Zone rear hub product pages | Both DMR Zone entries | [157 Super Boost](https://dmrbikes.com/products/dmr-zone-super-boost-rear-hub) |
+| OneUp Components, rear hub product pages | OneUp 148 entry / OneUp 157 entry | [148x12](https://www.oneupcomponents.com/products/rear-hub) · [157x12](https://www.oneupcomponents.com/products/rear-hub-157x12) |
+| e*thirteen, *Sidekick Hub Dimensions for Wheelbuilding* | Both e*thirteen Sidekick entries | [support.ethirteen.com](https://support.ethirteen.com/hc/en-us/articles/29875435477787-Sidekick-Hub-Dimensions-for-Wheelbuilding) |
+| Chris King, rear hub product pages ("Rear hub specs for wheel building") | Both CK Centerlock entries | [Boost 148](https://chrisking.com/products/boost-centerlock-rear) · [Super Boost 157](https://chrisking.com/products/superboost-centerlock-rear) |
+
+The Chris King Centerlock 157x12 moved to the dimensions on its Chris King
+page on 2026-12-21 (DS 28.6, NDS 42.6 mm, in place of 28.8 / 40.3); see
+wheel-physics-core's `validation/input-check-2026-12-21/`.
+
 ### Does the ratio change with wheel size (27.5" vs 29")?
 
 Yes, but only very slightly — wheel size is a minor, second-order effect on this particular metric. Running the actual engine across all four wheel sizes on a few different hubs:
