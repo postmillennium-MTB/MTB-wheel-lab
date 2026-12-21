@@ -128,7 +128,7 @@ and 130.0 N/mm, F_rad 196 and 209 kgf, at 29–33% of buckling tension.
 Since November 12, 2026 the default build is the one the 148 vs 157 widget
 opens on, so a reader moving between the two tools sees the same wheel: the
 CK Centerlock pair, 29", 32 spokes, 120 kgf drive-side tension. It reads
-F_lat 43.9 and 52.5 kgf, K_lat 130.2 and 161.8 N/mm, F_rad 214 and 228 kgf. The SIMULATION tab's
+F_lat 43.9 and 50.5 kgf, K_lat 130.2 and 172.2 N/mm, F_rad 214 and 218 kgf. (On 2026-12-21 the CK Centerlock 157x12 took Chris King's published flange offsets, DS 28.6 and NDS 42.6 mm in place of 28.8 and 40.3; before that the 157 read 52.5 kgf, 161.8 N/mm and 228 kgf.) The SIMULATION tab's
 illustrative ride loads were rescaled with the rim change (see
 `RIDE_LOAD_SCALE` in `src/data.js`) so they keep the same relation to the
 default build's lateral strength.
@@ -171,7 +171,7 @@ Yes, but only very slightly — wheel size is a minor, second-order effect on th
 
 | Hub | 26" | 27.5" | 29" | 32" | spread |
 |---|---|---|---|---|---|
-| CK Centerlock 157x12 | 71.87% | 71.83% | 71.78% | 71.74% | 0.13 pp |
+| CK Centerlock 157x12 | 67.61% | 67.57% | 67.51% | 67.46% | 0.15 pp |
 | Project 321 G3 157x12 | 83.25% | 83.22% | 83.19% | 83.16% | 0.09 pp |
 | DMR Zone Centerlock 148x12 | 55.66% | 55.62% | 55.58% | 55.53% | 0.13 pp |
 
@@ -215,7 +215,7 @@ would change total tension as well as balance. The tab therefore holds the avera
 constant at 5/6 of the slider value (`symmetryBuild` in `physics.js`): 5/6 is
 the average of a wheel whose non-drive side is at two thirds of its drive
 side, which is about where the catalogue's hubs sit on a 29" wheel (148x12
-median 64%, 157x12 median 69%). The drive side's tension for a given offset
+median 64%, 157x12 median 68%). The drive side's tension for a given offset
 follows from the engine's own NDS/DS ratio. With the average fixed, the
 distance from buckling is the same at every offset and lateral strength falls
 at every step of dish, at every setting the controls can reach short of
@@ -231,7 +231,7 @@ lowers lateral strength. Ford's thesis (ch. 5) gives a rule of thumb for this
 optimum, T_opt = 0.5 T_c, from an approximation he describes as rough and
 conservative; the engine's peak for the default builds is nearer 0.65 T_c in
 average-tension terms. On the measured TK540 rim those peaks (247 kgf for the
-default 148 hub, 286 kgf for the 157) lie beyond the slider's 125 kgf, so
+default 148 hub, 305 kgf for the 157) lie beyond the slider's 125 kgf, so
 the ticks sit off the track and the caption still names both values: across
 the slider's whole range, more tension means more lateral strength. The
 ticks show on the tabs that use the two selected hubs.

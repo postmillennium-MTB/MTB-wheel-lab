@@ -23,7 +23,7 @@ export const HUBS_157 = [
   { id: "h2", name: "Onyx 157x12", nds: 41.4, ds: 27.42, pds: 50, pnds: 50 },
   { id: "h3", name: "Onyx Vesper 157x12", nds: 41.4, ds: 26.97, pds: 50, pnds: 42 },
   { id: "h4", name: "Spank Hex J-Type 157x12", nds: 39.5, ds: 29.5, pds: 64, pnds: 58 },
-  { id: "h7", name: "CK Centerlock 157x12", nds: 40.3, ds: 28.8, pds: 57.4, pnds: 57.4 },
+  { id: "h7", name: "CK Centerlock 157x12", nds: 42.6, ds: 28.6, pds: 57.4, pnds: 57.4 },
   { id: "h9", name: "Project 321 G3 157x12", nds: 32, ds: 26.5, pds: 60.5, pnds: 55 },
   { id: "h11", name: "I9 Hydra 6-Bolt 157x12", nds: 41, ds: 29, pds: 60, pnds: 58 },
   { id: "h13", name: "I9 Hydra Centerlock 157x12", nds: 43, ds: 28, pds: 60, pnds: 49 },
@@ -55,8 +55,10 @@ const SRC = {
   DMR: "DMR Zone product pages",
   ONEUP: "OneUp product pages",
   E13: "e*thirteen Sidekick dimensions article",
+  CK: "Chris King product pages (chrisking.com)",
 };
 export const HUB_SOURCES = {
+  h6: { source: SRC.CK }, h7: { source: SRC.CK },
   h15: { source: SRC.HOPE }, h16: { source: SRC.HOPE },
   h21: { source: SRC.ONEUP }, h22: { source: SRC.ONEUP },
   h23: { source: SRC.KOM, straightPull: true }, h24: { source: SRC.KOM, straightPull: true },
@@ -144,7 +146,10 @@ export const REFERENCE_RIDER_WEIGHT_KG = 82;
 // further under both lines. The rim radius correction of Dec 11 2026
 // (ERD/2 + 3.5 mm in place of + 11 mm) raised them again, to 39.6 / 47.3
 // kgf at 28 spokes and 43.9 / 52.5 kgf at 32; the factor was left as it
-// was, so the scripted rides did not change.
+// was, so the scripted rides did not change. On Dec 21 2026 the CK
+// Centerlock 157x12 took Chris King's published flange offsets (DS 28.6,
+// NDS 42.6 mm, in place of 28.8 / 40.3), which puts the 157 at 45.4 kgf
+// (28 spokes) and 50.5 kgf (32); the factor again stayed as it was.
 export const RIDE_LOAD_SCALE = 1.08;
 
 // Illustrative ride-load profiles used on the SIMULATION tab. Each has a

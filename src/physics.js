@@ -187,7 +187,7 @@ function gavinCycles(S,sig=0){const b=GAVIN_SN.b*(1+sig*GAVIN_SN.Vb);return Math
  * SYMMETRY_AVG_FACTOR turns the slider's drive-side figure into the average
  * held here: 5/6, the average of a wheel whose non-drive side is at two
  * thirds of its drive side (on a 29" wheel the catalogue's 148x12 hubs run
- * 56-77%, median 64%, and its 157x12 hubs 60-83%, median 69%). So at that
+ * 56-77%, median 64%, and its 157x12 hubs 60-83%, median 68%). So at that
  * typical dish the drive side reads exactly
  * the slider value, and the centred wheel has both sides at 5/6 of it.
  *

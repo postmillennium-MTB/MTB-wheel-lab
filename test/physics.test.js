@@ -166,10 +166,12 @@ describe("peakLateralTension", () => {
     }
   });
 
-  // 233 and 269 kgf before the Dec 2026 rim radius correction (ERD/2 + 11 mm).
-  test("default CK Centerlock pair: 246 and 283 kgf (TK540 rim, ERD 605)", () => {
+  // 233 and 269 kgf before the Dec 2026 rim radius correction (ERD/2 + 11 mm);
+  // the 157 was 283 kgf before it took Chris King's published flange offsets
+  // (DS 28.6 / NDS 42.6 mm, 2026-12-21).
+  test("default CK Centerlock pair: 246 and 302 kgf (TK540 rim, ERD 605)", () => {
     assert.equal(peakLateralTension(RIM_DIAMETER, HUBS_148.find(h => h.id === "h6"), 28, 0).tension, 246);
-    assert.equal(peakLateralTension(RIM_DIAMETER, HUBS_157.find(h => h.id === "h7"), 28, 0).tension, 283);
+    assert.equal(peakLateralTension(RIM_DIAMETER, HUBS_157.find(h => h.id === "h7"), 28, 0).tension, 302);
   });
 });
 
