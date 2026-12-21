@@ -167,7 +167,7 @@ Across the 30 hubs in the catalogue (`src/data.js`) at standard build conditions
 
 ### Where the hub dimensions come from
 
-The flange offsets and diameters in `src/data.js` were read from these
+For 14 of the 30 hubs, the flange offsets and diameters in `src/data.js` were read from these
 manufacturer documents (the HUB SPECS tab names the source for each hub).
 The other 16 hubs (Onyx, Spank, Project 321, Industry Nine, Hadley, Erase)
 were compiled from manufacturer specifications without the source file being
