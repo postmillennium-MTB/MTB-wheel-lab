@@ -8,6 +8,14 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf-8");
 
+// Matthew Ford's MIT license requires his copyright line and permission notice
+// in every copy of the engine, this built page included. They arrive as the
+// /*! @license comment at the top of wheel-physics-core's engine.js.
+if (!html.includes("Copyright (c) 2015 Matthew Ford") || !html.includes("Permission is hereby granted")) {
+  console.error("Smoke test FAILED: the built page is missing Matthew Ford's MIT notice.");
+  process.exit(1);
+}
+
 // jsdom doesn't implement ResizeObserver (used by Recharts' ResponsiveContainer);
 // stub it so charts render at a fixed size instead of erroring.
 class ResizeObserverStub {
@@ -301,4 +309,4 @@ if (dom4Error || selects4[0] !== "h6" || selects4[1] !== "h7" ||
 }
 dom4.window.close();
 
-console.log("Smoke test passed: app mounted, every tab rendered, the spoke ring and load envelope drew, the hub diagram follows the dropdown, rim offset reaches COMPARE, tab switches update the URL hash, a URL hash opens directly on that tab, a build link restores the build and Quick compare hands it back, and a mangled link falls back to defaults.");
+console.log("Smoke test passed: app mounted, every tab rendered, the spoke ring and load envelope drew, the hub diagram follows the dropdown, rim offset reaches COMPARE, tab switches update the URL hash, a URL hash opens directly on that tab, a build link restores the build and Quick compare hands it back, a mangled link falls back to defaults, and Matthew Ford's license notice is in the page.");
