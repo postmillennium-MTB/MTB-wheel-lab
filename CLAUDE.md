@@ -15,8 +15,18 @@ The wheel-strength math comes from Matthew Ford's Mode Matrix method via
   Never hand-edit `index.html`: the next build overwrites it.
 - **Don't edit the physics here.** New or changed math goes into
   `wheel-physics-core` first, validated against Ford's `bike-wheel-calc`
-  there; then move the commit pin in `package.json` and run
+  there; then move the commit pin in `package.json` and in
+  `analysis/wheel-strength-regression/package.json` and run
   `npm run test:all`.
+- **The regression folder follows the app.** After a hub, rim or engine
+  change, regenerate it as `analysis/wheel-strength-regression/README.md`
+  describes and update its figures; `npm test` fails until they match.
+- **Merging to `main` does not update
+  postmillenniumrenaissance.com/wheel-lab/.** That page is a copy kept in the
+  `pmr-website` repository; refresh it there with
+  `node wheel-lab/sync-from-lab.mjs <path to this repo's index.html>`.
+- **READMEs describe the tool as it is today.** What changed, when, and what
+  a figure used to be go in `CHANGELOG.md`.
 - **Stiffness and strength are different words.** Stiffness (`K_lat`,
   `K_rad`, `K_tor`) is load per unit deflection; strength (`F_lat`, `F_rad`,
   `F_taco`) is the load at which something gives out. Never use one for the
@@ -24,9 +34,10 @@ The wheel-strength math comes from Matthew Ford's Mode Matrix method via
 - **Cite Ford's thesis by its title page:** Ford, M.T. (2018), *Reinventing
   the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle
   Wheel*, PhD thesis, Northwestern University.
-- **Illustrative parts stay labelled.** The SIMULATION tab's ride loads,
-  past-first-slack curves and fatigue trend are not engine outputs; keep
-  them marked as illustrative wherever they appear.
+- **Illustrative parts stay labelled.** The hit sizes (SIMULATION), the
+  softening past first slack on the deflection curve and the S-N fatigue
+  estimate (both DEEP DIVE) are not engine outputs; keep them marked as
+  estimates or illustrative wherever they appear.
 
 ## Color accessibility (colorblind-safe)
 
