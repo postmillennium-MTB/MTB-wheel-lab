@@ -192,6 +192,7 @@ node build_explorer.js      # regenerates explorer.html's DATA + HUB_GEOM
 node build_dataset.js > dataset.json
 pip install numpy pandas statsmodels
 python3 regression.py       # also writes wheel_strength_dataset.csv
+node takeaways.js           # the twin-build medians in the takeaways table
 ```
 
 `regression.py` prints the raw-unit OLS summary (cluster-robust SEs by
@@ -200,41 +201,42 @@ partial R^2 per predictor, then writes `wheel_strength_dataset.csv`.
 
 ## Results (n=2,400)
 
-Y is `F_lat` from wheel-physics-core at commit 1e81384: first spoke slack in
+Y is `F_lat` from wheel-physics-core at commit 4aff90a (the same commit the
+Lab app pins): first spoke slack in
 Ford's fully-discrete-spoke Mode Matrix (each spoke at its own rim angle,
 lateral and radial coupled), on rims scaled from the measured DT Swiss
 TK540 (see the rim catalogue above). Every one of the 2,400 builds is at or
-below 50% of its discrete buckling tension.
+below 50% of its discrete buckling tension (highest 47%).
 
 R^2 = 0.982, adj. R^2 = 0.982 (SEs clustered by hub).
 
 | Beta | std beta | p (clustered) | VIF | partial R^2 |
 |---|---|---|---|---|
-| `tension_kgf` | 0.645 | <0.001 | 1.00 | 0.416 |
-| `tension_ratio` | 0.472 | <0.001 | 1.75 | 0.127 |
-| `rim_stiffness_index` | 0.373 | <0.001 | 1.00 | 0.139 |
-| `flange_width` | 0.294 | <0.001 | 3.35 | 0.026 |
-| `spoke_count` | 0.269 | <0.001 | 1.00 | 0.072 |
-| `wheel_erd` | -0.195 | <0.001 | 1.00 | 0.038 |
-| `spoke_diameter` | -0.072 | <0.001 | 1.00 | 0.005 |
-| `standard_157` | -0.013 | 0.150 | 4.17 | <0.0001 |
-| `pcd_mean` | 0.009 | 0.077 | 1.07 | 0.0001 |
+| `tension_kgf` | 0.653 | <0.001 | 1.00 | 0.427 |
+| `tension_ratio` | 0.471 | <0.001 | 1.75 | 0.127 |
+| `rim_stiffness_index` | 0.365 | <0.001 | 1.00 | 0.133 |
+| `flange_width` | 0.294 | <0.001 | 3.40 | 0.025 |
+| `spoke_count` | 0.272 | <0.001 | 1.00 | 0.074 |
+| `wheel_erd` | -0.197 | <0.001 | 1.00 | 0.039 |
+| `spoke_diameter` | -0.075 | <0.001 | 1.00 | 0.006 |
+| `standard_157` | -0.011 | 0.178 | 4.16 | <0.0001 |
+| `pcd_mean` | 0.009 | 0.110 | 1.07 | 0.0001 |
 
 **Reading it, in order of what's actually driving strength:**
 
-1. **Build tension leads** (std beta 0.64, partial R² 0.42). With the
+1. **Build tension leads** (std beta 0.65, partial R² 0.43). With the
    measured rim no build is near buckling, so more tension means more
    lateral strength in every one of them.
 2. **Tension symmetry is second** (std beta 0.47), ahead of flange width
    (0.29).
-3. **Rim stiffness is third** (std beta 0.37, partial R² 0.14). It led
+3. **Rim stiffness is third** (std beta 0.37, partial R² 0.13). It led
    everything on the earlier soft base rim (std beta 0.60), because that
    rim put many builds close to buckling, where rim stiffness matters most.
 4. **Spoke count has a real, moderate effect** (std beta 0.27).
 5. **Wheel size works against you as it grows** (std beta -0.20): the
    larger radius shrinks the bracing angle.
 6. **Thicker spokes slightly lower lateral first-slack strength**
-   (std beta -0.07): at the same tension a stiffer spoke sheds its tension
+   (std beta -0.08): at the same tension a stiffer spoke sheds its tension
    with less rim movement.
 7. **`pcd_mean` and `standard_157` remain negligible** once flange width
    and symmetry are in the model, as in every previous pass.
@@ -251,12 +253,12 @@ stiffness first (std beta 0.60), tension fourth (0.34), and 45 builds at
 the linear fit broke down and where extra tension or thinner spokes could
 make a wheel weaker. On the measured rim those builds no longer exist, so
 the fit is tighter and the effects are more uniform. Lateral strength
-averages 42 kgf across the dataset, against 25 kgf before.
+averages 43 kgf across the dataset, against 25 kgf before.
 
 ## What the wheel strength regressor actually tells you
 
 Plain-language takeaways for wheel builders and buyers, written 2026-11-03
-and re-run 2026-11-11 on the measured base rim with the sourced ERDs,
+and last re-run 2026-12-22 on the current engine and hub list,
 from the 2,400-row dataset above. All numbers come from Matthew Ford's Mode
 Matrix model (PhD thesis, Northwestern, 2018) as implemented in
 `wheel-physics-core`. They are model outputs, not lab tests.
@@ -264,8 +266,8 @@ Matrix model (PhD thesis, Northwestern, 2018) as implemented in
 **What "strength" means here.** Y is the load at which the first spoke goes
 slack in Ford's discrete-spoke model: sideways for lateral (`F_lat`),
 vertical for radial (`F_rad`). It measures how much spoke tension is left
-in reserve, not a breaking load. Lateral averages about 42 kgf and radial
-about 195 kgf across the dataset. Read the numbers relative to each other
+in reserve, not a breaking load. Lateral averages about 43 kgf and radial
+about 196 kgf across the dataset. Read the numbers relative to each other
 ("this build is 20% stronger than that one"), not as how hard a wheel can be
 cornered before it fails.
 
@@ -278,7 +280,13 @@ example 28 to 32 spokes) there are hundreds of twin builds that differ only
 in that one thing. The percentages below are medians across those twins,
 with ranges where they matter. This is more direct than reading the
 regression betas, and collinearity does not affect it. Figures re-run
-2026-11-11 on the measured TK540 base rim with the sourced ERDs (hub-pair rows: from 2026-11-10; the best and worst hubs and their percentages came out the same after the ERD change).
+2026-12-22 with `node takeaways.js` on wheel-physics-core 4aff90a: the
+measured TK540 base rim, the sourced ERDs, the 2026-12-11 rim radius
+(ERD/2 + 3.5 mm) and Chris King's published CK Centerlock 157x12 offsets
+(2026-12-21). Against the 2026-11-11 figures the same-brand lateral gain
+moved from +18% (+15 to +27%) to +17% (+14 to +27%), mostly because the
+corrected CK 157 gains less over the CK 148; every other row moved by
+under one point.
 
 ### What we can say for sure (within Ford's model)
 
@@ -287,9 +295,9 @@ Ford's model matches real wheels, not the statistics.
 
 | Change, everything else held fixed | Lateral strength | Radial strength | How consistent |
 |---|---|---|---|
-| Same brand, 148 hub &rarr; 157 hub (14 pairs) | +18% (range +15 to +27%) | +6% (+3 to +18%) | All 14 pairs gain, on both axes |
+| Same brand, 148 hub &rarr; 157 hub (14 pairs) | +17% (range +14 to +27%) | +6% (+2 to +18%) | All 14 pairs gain, on both axes |
 | Best hub vs worst hub, same build | 1.5&times; | 1.4&times; | Every build |
-| Tension 90 &rarr; 120 kgf | +29% (+22 to +31%) | +34% | Every build, both axes |
+| Tension 90 &rarr; 120 kgf | +29% (+23 to +31%) | +34% | Every build, both axes |
 | 29" &rarr; 27.5" | +8% | +3% | Every build, both axes |
 | 28 &rarr; 32 spokes | +11% | +8% | Every build, both axes |
 | 15g (1.8 mm) &rarr; 14g (2.0 mm) spokes | &minus;3% | &minus;5% | Down in every build, both axes |
@@ -300,15 +308,15 @@ What each row means on the bike:
    laterally are the DMR Zone 148 and e*thirteen Sidekick 148, about 21%
    below average. Both have a 21 mm drive-side flange offset, so the drive
    side carries most of the tension. The strongest are the Spank Hex J-Type
-   157, KOM Xeno 157 and Project 321 G3 157, 17 to 19% above average; all
+   157, KOM Xeno 157 and Project 321 G3 157, 18 to 19% above average; all
    three have unusually even tension.
 2. **Tension is the biggest lever, and on this rim it never backfires.**
-   Going from 90 to 120 kgf adds 22 to 31% lateral strength in every
+   Going from 90 to 120 kgf adds 23 to 31% lateral strength in every
    build, a little more on the stiffer (carbon) rims. On the earlier soft
    base rim 75 builds sat at 90 to 98% of buckling and got weaker with
    more tension; no build here comes within 50% of buckling.
 3. **The 29" penalty is mostly sideways.** A larger wheel gives the spokes
-   a shallower angle to the hub. That costs 7 to 12% lateral and about 3%
+   a shallower angle to the hub. That costs 7 to 11% lateral and about 3%
    radial.
 4. **Spoke count is the most predictable lever.** Four more spokes add
    about 11% lateral, with almost no spread across hubs and rims.

@@ -217,8 +217,10 @@ function symmetryBuild(erd,offset,spokes,sliderTension){
  * (2018, ch. 5) derives a rule of thumb for this optimum, T_opt = 0.5 T_c,
  * from the approximation K_lat(T) = K_lat(0)(1 - T/T_c), which he calls rough
  * and conservative; with the engine's exact tension-dependent stiffness the
- * peak sits higher, at about 0.7 T_c in average-tension terms for the default
- * CK Centerlock 148x12 build and for the SYMMETRY tab's centred wheel. Found by
+ * peak sits higher, at about 0.65 T_c in average-tension terms (0.63 to 0.65
+ * for the CK Centerlock pair at 29", 28 or 32 spokes, and for the SYMMETRY
+ * tab's centred wheel; re-checked 2026-12-22 after the rim-radius and CK 157
+ * changes; it read about 0.7 before the rim-radius change). Found by
  * golden-section search on the engine's own F_lat between 40 kgf and the
  * build's buckling tension, so it is the engine's number, not a rule of thumb.
  * Independent of the tension slider.
