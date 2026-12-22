@@ -71,6 +71,8 @@ const CSS = `
 .hs td.name{font-family:var(--body);font-weight:500;font-size:14px}
 .hs td.id{color:var(--muted);font-size:12px}
 .hs td.src{font-family:var(--body);font-size:12.5px;color:var(--muted);white-space:normal;min-width:180px;text-align:left}
+.hs td.src a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.hs td.src a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hs td.key{font-weight:500}
 .hs tbody tr:hover{background:var(--hl)}
 .hs .chip{display:inline-block;font:500 12px var(--mono);padding:1px 7px;border-radius:2px}
@@ -119,13 +121,21 @@ function buildRows(erd, spokes) {
       bDS: bracingDeg(h.ds, h.pds, erd, spokes),
       bNDS: bracingDeg(h.nds, h.pnds, erd, spokes),
       ratio: r.ratio,
-      source: src.source || "Manufacturer spec (source file not recorded)",
+      source: src.source || "Source not recorded",
+      url: src.url,
       straightPull: !!src.straightPull,
     };
   };
   const byName = (a, b) => a.name.localeCompare(b.name);
   return [...HUBS_148.map(h => one(h, 148)).sort(byName), ...HUBS_157.map(h => one(h, 157)).sort(byName)];
 }
+
+// Rows are clickable (tap to pick a hub for COMPARE), so the link keeps its own
+// clicks and Enter presses from also picking the row.
+const own = e => e.stopPropagation();
+const SourceLink = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" onClick={own} onKeyDown={own}>{children}</a>
+);
 
 const COLS = [
   { k: "id", t: "ID", cls: "l id" },
@@ -142,7 +152,7 @@ const COLS = [
   { k: "bNDS", t: "NDS bracing °", fmt: o => o.bNDS.toFixed(2) },
   { k: "ratio", t: "Tension balance %", fmt: o => o.ratio.toFixed(1) },
   { k: "src", t: "Source / spoke type", cls: "src", nosort: true,
-    fmt: o => <>{o.source}{o.straightPull && <> · <b>straight-pull</b></>}</> },
+    fmt: o => <>{o.url ? <SourceLink href={o.url}>{o.source}</SourceLink> : o.source}{o.straightPull && <> · <b>straight-pull</b></>}</> },
 ];
 
 function HubSpecsTab({ spokes, erd, rimLabel, current, onCompare }) {
@@ -271,8 +281,8 @@ function HubSpecsTab({ spokes, erd, rimLabel, current, onCompare }) {
         </section>
         <section>
           <h2>Where the numbers come from</h2>
-          <p>The four geometry numbers are the Lab's own hub list, the same one every other tab uses. They are manufacturer published specs. None were measured with calipers. Sources are named where the document was recorded; older entries were entered from manufacturer specs before source files were logged.</p>
-          <p>Disc mount is filled in only where the hub's name states it. Some brands publish different flange diameters for 6-bolt and Center Lock versions of the same hub, so for the unlabelled rows, check the mount before relying on the numbers for a build.</p>
+          <p>The four geometry numbers are the Lab's own hub list, the same one every other tab uses. They are published specs. None were measured with calipers. The last column links each hub to the maker's own page or drawing with those numbers. Two exceptions: the Hadley hubs link to a dealer's listing, because no page by Hadley was found, and the DMR Zone 148 has no link on record.</p>
+          <p>Disc mount is filled in only where the hub's name states it. Some brands publish different flange diameters for 6-bolt and Center Lock versions of the same hub, so for the unlabelled rows, check the mount on the linked source before relying on the numbers for a build.</p>
         </section>
         <section>
           <h2>Model method</h2>

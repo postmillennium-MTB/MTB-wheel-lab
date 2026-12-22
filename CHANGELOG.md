@@ -5,6 +5,21 @@ PhD thesis, Northwestern) via wheel-physics-core. Newest first.
 
 ## 2026-12-22
 
+- Three hubs corrected to their makers' sheets. I9 Hydra Centerlock 157x12:
+  drive-side offset 29 mm (was 28). Erase MTB IS V2 148x12 and 157x12: flange
+  diameters 50 mm drive side / 56 mm non-drive side (they were the wrong way
+  round). At 29", 32H, 2.0 mm, 120 kgf the I9 goes from 49.1 to 51.4 kgf
+  lateral strength (+4.6%) and 171.2 to 174.1 N/mm lateral stiffness (+1.7%);
+  the Erase hubs change by less than 1%. The other 13 hubs checked the same
+  day matched their sheets exactly. See wheel-physics-core's
+  `validation/hub-source-check-2026-12-22/`.
+- HUB SPECS: every hub names its source, and 29 of the 30 link to it (the DMR
+  Zone 148 has no link on record). README: sources for the 16 hubs that had
+  none recorded.
+- Regression re-run with the three corrections: R² stays 0.982, and the
+  same-brand 148 → 157 median lateral gain reads +18% (was +17%).
+- README: the note on the Chris King 157x12 dimensions (moved on 2026-12-21
+  from 28.8 / 40.3 to 28.6 / 42.6 mm DS / NDS) lives here now.
 - Matt Ford credit replaced with Jon's new wording (his role, the 2018 thesis,
   what the strength figures mean, a readme link) in the page footer and the
   regression explorer footer.
