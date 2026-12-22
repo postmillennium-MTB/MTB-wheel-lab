@@ -72,8 +72,16 @@ const SPOKES_PER_SIDE_DIA = (d) => d; // same diameter both sides, kept as a nam
 // Ford's wheel-app. Until Nov 2026 this base was an unsourced 50/150/22.
 const EIL_REF = 260, EIR_REF = 211, GJ_REF = 75, EA_RIM_REF = 72e5, MODES = 24;
 
-function buildRows(carbonFactor = DEFAULT_CARBON_FACTOR) {
-const rows = [];
+// One engine pass per carbon factor, kept so the test and figures.js do not
+// repeat it. `extra(result)` adds engine outputs that are not dataset columns.
+const passes = new Map();
+function buildRows(carbonFactor = DEFAULT_CARBON_FACTOR, extra = () => ({})) {
+  if (!passes.has(carbonFactor)) passes.set(carbonFactor, runEngine(carbonFactor));
+  return passes.get(carbonFactor).map(({ row, result }) => ({ ...row, ...extra(result) }));
+}
+
+function runEngine(carbonFactor) {
+const builds = [];
 for (const h of ALL_HUBS) {
   for (const r of rimsFor(carbonFactor)) {
     for (const dia of SPOKE_DIAMETERS) {
@@ -87,7 +95,7 @@ for (const h of ALL_HUBS) {
               EIL_REF * idx, EIR_REF * idx, GJ_REF * idx, EA_RIM_REF * idx,
               count, MODES
             );
-            rows.push({
+            builds.push({ result, row: {
               hub_id: h.id,
               hub_name: h.name,
               rim_id: r.id,
@@ -107,7 +115,7 @@ for (const h of ALL_HUBS) {
               tension_kgf: tension,                     // beta9 (verified, working-range setpoint)
               wheel_erd: wheel.erd,                     // beta10 (verified)
               wheel_size: wheel.label,
-            });
+            } });
           }
         }
       }
@@ -115,7 +123,7 @@ for (const h of ALL_HUBS) {
   }
 }
 
-return rows;
+return builds;
 }
 
 module.exports = { buildRows, DEFAULT_CARBON_FACTOR };
