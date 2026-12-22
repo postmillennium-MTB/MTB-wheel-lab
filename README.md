@@ -69,10 +69,11 @@ server, nothing running behind the scenes. What they actually ship is the
 JS half: `physics.js` imports the already-checked JS engine straight from
 wheel-physics-core at build time (see `package.json`), so the Python never
 runs live and never needs to — by the time its JS port reaches a visitor's
-browser, wheel-physics-core's CI has already confirmed it matches the
-Python, line for line. `wheel-comparison-widget2` has no build step, so it
-keeps its own synced copy of that same engine file instead — the two tools
-end up running byte-identical math either way.
+browser, wheel-physics-core's CI has already confirmed it gives the same
+numbers as the Python, to floating-point precision.
+`wheel-comparison-widget2` has no build step, so it pastes in its own copy of
+the engine, trimmed to the outputs it shows; that repo's CI checks the copy
+computes the same numbers as the core's.
 
 The method is Matthew Ford's, from his thesis:
 
@@ -217,8 +218,8 @@ Worth noting: wheel size matters much more for the other three metrics — K_lat
 |---|---|
 | COMPARE | The two chosen hubs side by side: tension balance, lateral stiffness (K_lat), lateral and radial strength (F_lat, F_rad, first spoke slack), buckling tension, a yardstick card (each strength as a multiple of the Rider+bike weight), the failure map and the spoke ring (both below), a Quick compare link to the widget, and the invitation to the Start here tour (below). |
 | SYMMETRY | One synthetic wheel (60 mm total flange width) whose flanges slide off-center while its average spoke tension is held constant, so balance is the only variable; with a self-playing callout tour. See "The SYMMETRY tab's tension" below. |
-| SIMULATION | An illustrative ride-load trace against each build's lateral strength, a slow-motion single impact, a deflection curve and an S-N fatigue curve. Stiffness and strength come from the engine; the ride loads, the past-first-slack part of the curves and the fatigue trend are illustrative, and the tab says so. |
-| DEEP DIVE | The load envelope (below) and further detail charts for the two builds. |
+| SIMULATION | Four named hits (rock strike, huck to flat, rock garden, cased a double) on the chosen hub's load envelope, the two builds' strength metrics, and a slow-motion single impact. Stiffness and strength come from the engine; the hit sizes are estimates, and the tab says so. |
+| DEEP DIVE | The load envelope (below), a deflection curve, a spoke tension histogram and an S-N fatigue curve. The softening past first slack and the fatigue curve are estimates, not engine outputs, and the tab says so. |
 | TENSION BALANCE | NDS/DS tension balance for every hub in the catalogue, with the rim-offset slider applied. |
 | HUB SPECS | Sortable spec sheet of all 30 hubs: the measured flange offsets and diameters, plus flange spacing, bracing angles and tension balance derived from them. |
 | TORSION | Pedal and brake torque. A torque spoke ring (strength: each spoke's tension under a torque, up to first slack) and wind-up stiffness (stiffness: torque per degree of rim rotation, collapsed by default). |
@@ -374,8 +375,8 @@ scroll the page (`touch-action: pan-y`).
 ### Colors
 
 A hub has one color in a theme, used for everything that belongs to that hub,
-including its first-slack threshold on the SIMULATION chart; the ride-load
-trace there is drawn in the text color, and the 148 threshold is dashed.
+including its first-slack line on DEEP DIVE's deflection curve, where both
+lines are dashed and labelled.
 Roly-Poly's 148 color is a dark raspberry (#A21C5C): the lighter pink it
 replaced had the same lightness as the 157 teal and merged with it under
 deuteranopia. Known and not yet fixed: Roly-Poly's teal is 3.3:1 against the
@@ -407,6 +408,7 @@ src/
     MyWheelBar.jsx           COMPARE "My wheel" bar: one saved build in this browser (wheel-physics-core/js/my-wheel.js)
     PushWheel.jsx            COMPARE's push-the-wheel (both wheels, one sideways push) + shared face-on ring
     HitMap.jsx               SIMULATION's named hits on the load envelope
+    FatigueSN.jsx            DEEP DIVE's S-N fatigue curve
     ShareButton.jsx          header "Share link" button (icon only): share sheet, or copies the build link
     CopyResultButton.jsx     header "Copy result" button (icon only): the build as plain text, wording from wheel-physics-core/js/share-text.js
     MetricBar.jsx            paired 148/157 comparison bar
@@ -457,7 +459,7 @@ discipline, not as one big pass.
 ```
 npm install
 npm run build       # writes dist/index.html
-npm test            # physics regression tests (fast, no build needed)
+npm test            # physics tests, and the regression folder's drift test (no build needed)
 npm run test:smoke  # mounts the built app in a simulated browser, clicks every tab
 npm run test:all    # build + both test suites
 ```
@@ -485,18 +487,6 @@ controls), so either section's controls move both.
 Both draw from `wheel-physics-core`'s per-spoke output
 (`calc(..., { spokes: true })`, `spokeTensions`, `firstSlackCombined`): each
 spoke's tension change per unit point load from Ford's discrete-spoke Mode
-
-## My wheel
-
-The COMPARE tab's "My wheel" bar lets a reader save one build (a hub from
-the list, wheel size, tension and spoke count) in their own browser
-(`localStorage`, key `pmr-my-wheel`). It opens again on their next visit,
-and the 148 vs 157 widget reads the same record through the PMR page that
-frames it, so a wheel saved in either tool shows in both. A link that
-carries a build always opens as sent; the bar then offers "Show my wheel".
-"Forget" removes it. The record format is
-`wheel-physics-core/js/my-wheel.js`. Only listed hubs can be saved, and
-nothing is sent to any server.
 Matrix, checked against his bike-wheel-calc in that repo's
 `validation/spokes/`. `spokeModel()` in `physics.js` runs it for one build and
 maps the engine's tighter/looser sides back to the real drive side when
@@ -515,6 +505,18 @@ maps the engine's tighter/looser sides back to the real drive side when
 
 Both sections collapse with their title bar and remember that choice in the
 browser, and both show the buckling note instead of a chart past buckling.
+
+## My wheel
+
+The COMPARE tab's "My wheel" bar lets a reader save one build (a hub from
+the list, wheel size, tension and spoke count) in their own browser
+(`localStorage`, key `pmr-my-wheel`). It opens again on their next visit,
+and the 148 vs 157 widget reads the same record through the PMR page that
+frames it, so a wheel saved in either tool shows in both. A link that
+carries a build always opens as sent; the bar then offers "Show my wheel".
+"Forget" removes it. The record format is
+`wheel-physics-core/js/my-wheel.js`. Only listed hubs can be saved, and
+nothing is sent to any server.
 
 ## Links between the Lab and the 148 vs 157 widget
 
@@ -577,4 +579,7 @@ so a build today and a build next year pull the exact same math unless
 someone deliberately updates that pin. To pick up a change made in
 wheel-physics-core, update that commit SHA by hand — `npm update` alone
 won't move it — then re-run `npm run test:all` the same as for any other
-dependency bump.
+dependency bump. The regression analysis pins the same commit in
+`analysis/wheel-strength-regression/package.json`; move both, and regenerate
+its files as that folder's README describes. `npm test` fails until they
+agree.

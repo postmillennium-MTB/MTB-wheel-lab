@@ -25,9 +25,9 @@ Notes worth knowing before you start clicking:
   estimate (see "Rim catalogue and the stiffness estimate" below), while
   spoke count and wheel size are verified build specs. Rim stiffness is
   still available as a chip.
-- `pm` (mean PCD) and the `pds`/`pnds` DS/NDS pair are mutually exclusive
-  -- `pm` is exactly their average, so having all three selected at once
-  makes the design matrix exactly singular, not just correlated.
+- `pcd_mean` and the `pcd_ds`/`pcd_nds` DS/NDS pair are mutually exclusive
+  -- `pcd_mean` is exactly their average, so having all three selected at
+  once makes the design matrix exactly singular, not just correlated.
 - No other beta pair is mutually exclusive, but the in-browser CI whiskers
   do **not** cluster standard errors by hub, even though each hub appears
   80 times (5 rims &times; 16 build variants). The Python regression below
@@ -91,9 +91,7 @@ a measured base rim. Index 1.00 is the **DT Swiss TK540 as measured by
 Matthew Ford** (Ford, Peng and Balogun 2018; Ford's
 [rim stiffness library](https://bicyclewheel.info/rim-stiffness/)): EI_lat
 260, EI_rad 211, GJ 75 N&middot;m&sup2;, EA 7.2 MN from its 550 g mass. It is
-the same rim the Lab itself uses for every build. Until November 2026 the
-base was an unsourced 50 / 150 / 22 N&middot;m&sup2; and 11.5 MN, softer
-laterally than any rim Ford measured; see "Results" for what changed.
+the same rim the Lab itself uses for every build.
 See the code comments in `build_dataset.js` for the full reasoning and its
 limits. Treat it as a labeled estimate for exploring sensitivity, not a
 claim about exactly how much stiffer an ENVE M730 is than a Stan's Flow S2.
@@ -180,20 +178,26 @@ explorer does not (see the guardrail note above).
 one hub list for the whole repo. To change a hub, edit it there; never in
 this folder.
 
-`explorer.html` carries an embedded copy of the 2,400 rows and the per-hub
-geometry lookup, because it has to run as a standalone page. Those two
-blocks sit between `BEGIN/END GENERATED` markers and are rewritten by
-`build_explorer.js` -- don't hand-edit them. After any hub change:
+`explorer.html` carries an embedded copy of the 2,400 rows, and of the
+carbon rows at the other carbon factors, because it has to run as a
+standalone page. Those two blocks sit between `BEGIN/END GENERATED` markers
+and are rewritten by `build_explorer.js` -- don't hand-edit them. After any
+hub, rim or engine change:
 
 ```bash
-npm install                 # pulls wheel-physics-core, pinned to the same
-                             # commit as the main app's package.json
-node build_explorer.js      # regenerates explorer.html's DATA + HUB_GEOM
+npm install                 # pulls wheel-physics-core at the commit the
+                             # main app's package.json pins
+node build_explorer.js      # regenerates explorer.html's DATA + CARBON_ADJ
 node build_dataset.js > dataset.json
 pip install numpy pandas statsmodels
 python3 regression.py       # also writes wheel_strength_dataset.csv
-node takeaways.js           # the twin-build medians in the takeaways table
+node figures.js             # prints every figure quoted below
 ```
+
+Then update the figures below and run `npm test` at the repo root.
+`test/regression.test.js` fails if the two engine pins differ, if
+`dataset.json`, the CSV or `explorer.html` no longer match the engine and
+hubs, or if a figure below no longer matches.
 
 `regression.py` prints the raw-unit OLS summary (cluster-robust SEs by
 hub), standardized (z-scored) betas with p-values, VIF per predictor, and
@@ -201,19 +205,18 @@ partial R^2 per predictor, then writes `wheel_strength_dataset.csv`.
 
 ## Results (n=2,400)
 
-Y is `F_lat` from wheel-physics-core at commit 4aff90a (the same commit the
-Lab app pins): first spoke slack in
-Ford's fully-discrete-spoke Mode Matrix (each spoke at its own rim angle,
-lateral and radial coupled), on rims scaled from the measured DT Swiss
-TK540 (see the rim catalogue above). Every one of the 2,400 builds is at or
-below 50% of its discrete buckling tension (highest 47%).
+Y is `F_lat` from wheel-physics-core, at the commit `package.json` pins:
+first spoke slack in Ford's fully-discrete-spoke Mode Matrix (each spoke at
+its own rim angle, lateral and radial coupled), on rims scaled from the
+measured DT Swiss TK540 (see the rim catalogue above). Every one of the
+2,400 builds is at or below 50% of its discrete buckling tension.
 
 R^2 = 0.982, adj. R^2 = 0.982 (SEs clustered by hub).
 
 | Beta | std beta | p (clustered) | VIF | partial R^2 |
 |---|---|---|---|---|
 | `tension_kgf` | 0.653 | <0.001 | 1.00 | 0.427 |
-| `tension_ratio` | 0.471 | <0.001 | 1.75 | 0.127 |
+| `tension_ratio` | 0.471 | <0.001 | 1.75 | 0.126 |
 | `rim_stiffness_index` | 0.365 | <0.001 | 1.00 | 0.133 |
 | `flange_width` | 0.294 | <0.001 | 3.40 | 0.025 |
 | `spoke_count` | 0.272 | <0.001 | 1.00 | 0.074 |
@@ -229,39 +232,29 @@ R^2 = 0.982, adj. R^2 = 0.982 (SEs clustered by hub).
    lateral strength in every one of them.
 2. **Tension symmetry is second** (std beta 0.47), ahead of flange width
    (0.29).
-3. **Rim stiffness is third** (std beta 0.37, partial R² 0.13). It led
-   everything on the earlier soft base rim (std beta 0.60), because that
-   rim put many builds close to buckling, where rim stiffness matters most.
+3. **Rim stiffness is third** (std beta 0.36, partial R² 0.13). A much
+   softer rim, which would put builds close to buckling, would raise its
+   weight.
 4. **Spoke count has a real, moderate effect** (std beta 0.27).
 5. **Wheel size works against you as it grows** (std beta -0.20): the
    larger radius shrinks the bracing angle.
 6. **Thicker spokes slightly lower lateral first-slack strength**
-   (std beta -0.08): at the same tension a stiffer spoke sheds its tension
+   (std beta -0.07): at the same tension a stiffer spoke sheds its tension
    with less rim movement.
 7. **`pcd_mean` and `standard_157` remain negligible** once flange width
    and symmetry are in the model, as in every previous pass.
 
 VIF for every build-spec beta is exactly 1.00 -- they're orthogonal to
 everything else and to each other by construction (a balanced factorial
-design). `flange_width` and `standard_157` still carry the same ~3-4 VIF
-from 157mm hubs mechanically running wider flanges.
-
-**What changed with the measured rim (November 2026).** On the earlier
-50 / 150 / 22 N&middot;m&sup2; base the same model gave R^2 = 0.927 with rim
-stiffness first (std beta 0.60), tension fourth (0.34), and 45 builds at
-80% or more of buckling (highest 97.8%). The near-buckling builds were where
-the linear fit broke down and where extra tension or thinner spokes could
-make a wheel weaker. On the measured rim those builds no longer exist, so
-the fit is tighter and the effects are more uniform. Lateral strength
-averages 43 kgf across the dataset, against 25 kgf before.
+design). `flange_width` and `standard_157` carry a 3.4 and 4.2 VIF from
+157mm hubs mechanically running wider flanges.
 
 ## What the wheel strength regressor actually tells you
 
-Plain-language takeaways for wheel builders and buyers, written 2026-11-03
-and last re-run 2026-12-22 on the current engine and hub list,
-from the 2,400-row dataset above. All numbers come from Matthew Ford's Mode
-Matrix model (PhD thesis, Northwestern, 2018) as implemented in
-`wheel-physics-core`. They are model outputs, not lab tests.
+Plain-language takeaways for wheel builders and buyers, from the 2,400-row
+dataset above (`node figures.js` recomputes them). All numbers come from
+Matthew Ford's Mode Matrix model (PhD thesis, Northwestern, 2018) as
+implemented in `wheel-physics-core`. They are model outputs, not lab tests.
 
 **What "strength" means here.** Y is the load at which the first spoke goes
 slack in Ford's discrete-spoke model: sideways for lateral (`F_lat`),
@@ -278,15 +271,9 @@ they are included because the two directions reward different things.
 **Method.** The dataset is a full factorial, so for any single change (for
 example 28 to 32 spokes) there are hundreds of twin builds that differ only
 in that one thing. The percentages below are medians across those twins,
-with ranges where they matter. This is more direct than reading the
-regression betas, and collinearity does not affect it. Figures re-run
-2026-12-22 with `node takeaways.js` on wheel-physics-core 4aff90a: the
-measured TK540 base rim, the sourced ERDs, the 2026-12-11 rim radius
-(ERD/2 + 3.5 mm) and Chris King's published CK Centerlock 157x12 offsets
-(2026-12-21). Against the 2026-11-11 figures the same-brand lateral gain
-moved from +18% (+15 to +27%) to +17% (+14 to +27%), mostly because the
-corrected CK 157 gains less over the CK 148; every other row moved by
-under one point.
+with ranges where they matter (for the hub pairs, the median of each pair's
+80 matched builds, then across the 14 pairs). This is more direct than
+reading the regression betas, and collinearity does not affect it.
 
 ### What we can say for sure (within Ford's model)
 
@@ -297,7 +284,7 @@ Ford's model matches real wheels, not the statistics.
 |---|---|---|---|
 | Same brand, 148 hub &rarr; 157 hub (14 pairs) | +17% (range +14 to +27%) | +6% (+2 to +18%) | All 14 pairs gain, on both axes |
 | Best hub vs worst hub, same build | 1.5&times; | 1.4&times; | Every build |
-| Tension 90 &rarr; 120 kgf | +29% (+23 to +31%) | +34% | Every build, both axes |
+| Tension 90 &rarr; 120 kgf | +29% (+23 to +32%) | +34% | Every build, both axes |
 | 29" &rarr; 27.5" | +8% | +3% | Every build, both axes |
 | 28 &rarr; 32 spokes | +11% | +8% | Every build, both axes |
 | 15g (1.8 mm) &rarr; 14g (2.0 mm) spokes | &minus;3% | &minus;5% | Down in every build, both axes |
@@ -311,13 +298,12 @@ What each row means on the bike:
    157, KOM Xeno 157 and Project 321 G3 157, 18 to 19% above average; all
    three have unusually even tension.
 2. **Tension is the biggest lever, and on this rim it never backfires.**
-   Going from 90 to 120 kgf adds 23 to 31% lateral strength in every
-   build, a little more on the stiffer (carbon) rims. On the earlier soft
-   base rim 75 builds sat at 90 to 98% of buckling and got weaker with
-   more tension; no build here comes within 50% of buckling.
+   Going from 90 to 120 kgf adds 23 to 32% lateral strength in every
+   build, a little more on the stiffer (carbon) rims. No build here comes
+   within 50% of buckling.
 3. **The 29" penalty is mostly sideways.** A larger wheel gives the spokes
-   a shallower angle to the hub. That costs 7 to 11% lateral and about 3%
-   radial.
+   a shallower angle to the hub: 27.5" is 7 to 11% stronger than 29"
+   laterally and about 3% stronger radially.
 4. **Spoke count is the most predictable lever.** Four more spokes add
    about 11% lateral, with almost no spread across hubs and rims.
 5. **Thicker spokes don't raise the first-slack threshold.** At the same
@@ -328,8 +314,8 @@ What each row means on the bike:
 
 These go one step past the data, so each says what it rests on.
 
-1. **For a 29er rear wheel, choose flange spacing first.** The 29" size
-   costs about 8% lateral strength, and a 157 hub or a wide-flange 148 hub
+1. **For a 29er rear wheel, choose flange spacing first.** 27.5" is about
+   8% stronger laterally than 29", and a 157 hub or a wide-flange 148 hub
    wins more than that back. *Rests on:* the hub and wheel-size rows
    above, which add up roughly independently in this data.
 2. **Tensioning to the rim maker's maximum buys strength.** In this model
@@ -352,9 +338,9 @@ These go one step past the data, so each says what it rests on.
    laterally (+3%). A hub that does well on one axis does not
    automatically do well on the other.
 5. **The rim result is the least trustworthy big number.** Carbon rims come
-   out 12 to 15% stronger laterally than the XM 481, but most of that comes
+   out 12 to 14% stronger laterally than the XM 481, but most of that comes
    from this tool's own 1.35&times; carbon stiffness guess. Set the carbon
-   chip to 1.0 and the edge shrinks to +4% (We Are One Convert) and +7%
+   chip to 1.0 and the edge shrinks to +4% (We Are One Convert) and +6%
    (ENVE M730); at 0.75 both carbon rims come out slightly below the XM
    481. The gaps between alloy rims (Stan's Flow S2 about 4% below the XM
    481) come only from rim depth in the estimate, not from measured
@@ -368,7 +354,7 @@ These go one step past the data, so each says what it rests on.
   precision, but that checks the port, not the physics against real rims.
 - **Collinearity between hub traits.** 157 hubs, total flange width and
   tension balance tend to come together across the 30 hubs (157 vs flange
-  width correlation 0.76, 157 vs balance 0.45). The regression splits their
+  width correlation 0.76, 157 vs balance 0.43). The regression splits their
   shared effect among them somewhat arbitrarily. Fit lateral strength on
   the 157 flag alone and it is worth +7.0 kgf. Add flange width, balance
   and the build specs and its coefficient drops to &minus;0.2 kgf. The 157
