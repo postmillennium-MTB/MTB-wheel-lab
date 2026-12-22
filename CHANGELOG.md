@@ -5,6 +5,9 @@ PhD thesis, Northwestern) via wheel-physics-core. Newest first.
 
 ## 2026-12-22
 
+- Matt Ford credit replaced with Jon's new wording (his role, the 2018 thesis,
+  what the strength figures mean, a readme link) in the page footer and the
+  regression explorer footer.
 - The built page carries Matthew Ford's MIT notice (engine pin moved to
   `0a635b0`). No numbers changed in the app.
 - Regression explorer, dataset and README rebuilt. The previous files had the
