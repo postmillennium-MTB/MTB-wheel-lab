@@ -371,13 +371,23 @@ scroll the page (`touch-action: pan-y`).
 A hub has one color in a theme, used for everything that belongs to that hub,
 including its first-slack threshold on the SIMULATION chart; the ride-load
 trace there is drawn in the text color, and the 148 threshold is dashed.
-Roly-Poly's 148 color is a dark raspberry (#A21C5C): the lighter pink it
-replaced had the same lightness as the 157 teal and merged with it under
-deuteranopia. Known and not yet fixed: Roly-Poly's teal is 3.3:1 against the
-panel background, short of the 4.5:1 that CLAUDE.md asks of small text; No
-Quarter's 148 gold and its slack line are close under deuteranopia, and
-Paperboy's 157 orange and its slack line under tritanopia (in the failure map
-the hub color is only the title, the lines are labelled).
+Every theme was re-checked by number on 2026-12-22, and these pass in all
+four: the four line colors (148, 157, slack, taco) differ pairwise by OKLab
+ΔE×100 of at least 15 for normal vision and 8 under simulated deuteranopia,
+protanopia and tritanopia; each hub color is at least 4.5:1 on both panel
+shades, since values are printed in hub colors; slack and taco lines are at
+least 3:1. Eight failures were fixed then with shade changes: No Quarter's
+slack line (#FF6A45 → #FFB8A6) merged with the 148 gold under deuteranopia
+and was too close to the 157 red; Paperboy's slack (#EC4899 → #EB3F94)
+merged with its 157 orange under tritanopia; and hub text was under 4.5:1 in
+every theme, so No Quarter's 157 (#DF6E5A), Space Force's 148 (#A37EF8),
+Paperboy's 148 and 157 (#71A4F8, #FA8534) were lightened and Roly-Poly's
+teal (#0A7C72, also its accent) and raspberry (#8C1850) darkened. To keep
+the pairs apart after those moves, No Quarter's gold (#CDA528, also its
+accent), Paperboy's taco (#B1D5FE) and Roly-Poly's taco (#275092) shifted
+slightly. Roly-Poly's
+raspberry replaced a lighter pink in November 2026 that had the same
+lightness as the teal and merged with it under deuteranopia.
 
 ## Project layout
 
