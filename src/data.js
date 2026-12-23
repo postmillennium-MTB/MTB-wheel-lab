@@ -15,7 +15,7 @@ export const HUBS_148 = [
   { id: "h21", name: "OneUp 148x12", nds: 38, ds: 23, pds: 48, pnds: 52 },
   { id: "h23", name: "KOM Xeno 148x12", nds: 30.5, ds: 23.5, pds: 46, pnds: 46 },
   { id: "h27", name: "DMR Zone Centerlock 148x12", nds: 38, ds: 21, pds: 56, pnds: 56 },
-  { id: "h28", name: "DT Swiss 350 6-Bolt 148x12", nds: 36.6, ds: 23.3, pds: 52, pnds: 58 },
+  { id: "h28", name: "DT Swiss 350 6-Bolt 148x12", nds: 36.6, ds: 23.4, pds: 50.5, pnds: 60 },
   { id: "h30", name: "e*thirteen Sidekick 148x12", nds: 38, ds: 21, pds: 60, pnds: 60 },
 ];
 
@@ -23,7 +23,7 @@ export const HUBS_157 = [
   { id: "h2", name: "Onyx 157x12", nds: 41.4, ds: 27.42, pds: 50, pnds: 50 },
   { id: "h3", name: "Onyx Vesper 157x12", nds: 41.4, ds: 26.97, pds: 50, pnds: 42 },
   { id: "h4", name: "Spank Hex J-Type 157x12", nds: 39.5, ds: 29.5, pds: 64, pnds: 58 },
-  { id: "h7", name: "CK Centerlock 157x12", nds: 42.6, ds: 28.6, pds: 57.4, pnds: 57.4 },
+  { id: "h7", name: "CK Centerlock 157x12", nds: 40.3, ds: 28.8, pds: 57.4, pnds: 57.4 },
   { id: "h9", name: "Project 321 G3 157x12", nds: 32, ds: 26.5, pds: 60.5, pnds: 55 },
   { id: "h11", name: "I9 Hydra 6-Bolt 157x12", nds: 41, ds: 29, pds: 60, pnds: 58 },
   { id: "h13", name: "I9 Hydra Centerlock 157x12", nds: 43, ds: 29, pds: 60, pnds: 49 },
@@ -44,12 +44,15 @@ export const HUBS_157 = [
 ];
 
 // Where each hub's geometry was read from, for the HUB SPECS tab. `url` is
-// the maker's own page or drawing (Hadley: a dealer's listing, no page by
-// Hadley was found; DMR Zone 148: no link on record). 6-bolt and Center Lock
+// the maker's own page or drawing, except: Hadley has no website of its own,
+// so its hubs link to the shop that sells them; DMR no longer lists the Zone
+// 148; and DT Swiss gives the 350's figures only in a calculator, so the 148
+// links to a published chart. Both DT Swiss 350 entries are the version made
+// from 2021 on, whose flanges differ from the earlier one. 6-bolt and Center Lock
 // versions of a hub have different dimensions, so where the name does not say
 // which one the numbers belong to, the source text does. Checked number by
-// number in wheel-physics-core's validation/input-check-2026-12-22/ and
-// hub-source-check-2026-12-22/. straightPull marks hubs built with
+// number in wheel-physics-core's validation/hub-double-check-2026-12-22/.
+// straightPull marks hubs built with
 // straight-pull spokes (every other hub in the catalogue is J-bend).
 const src = (source, url, extra) => ({ source, url, ...extra });
 const PDF = {
@@ -74,20 +77,21 @@ export const HUB_SOURCES = {
   h3: src("Onyx product page (Center Lock)", "https://onyxrp.com/store/mtb-hubs/downhill-superboost-bike-hubs/onyx-vesper-mtb-dh-cl-ms-157-12-thru-bolt-rear-hub/"),
   h4: SPANK, h5: SPANK,
   h6: src("Chris King product page", "https://chrisking.com/products/boost-centerlock-rear"),
-  h7: src("Chris King product page", "https://chrisking.com/products/superboost-centerlock-rear"),
+  h7: src("Chris King Boost Gen 4 manual, page 21", "https://cdn.shopify.com/s/files/1/2920/2114/files/Chrisking_Boost_manual_r2.pdf?v=1738712697#page=21"),
   h8: P321, h9: P321,
   h10: I9_6B, h11: I9_6B, h12: I9_CL, h13: I9_CL,
   h14: src("Industry Nine 1/1 Mountain 6 Bolt Rear PDF", PDF.I9 + "1-1mtn6brr.pdf"),
   h15: HOPE, h16: HOPE,
   h17: ERASE, h18: ERASE,
-  h19: src("Dealer listing, Balle Racing (6-bolt)", "https://www.balleracing.com/hadley-157mm-x-12mm-thru-axle-rear-hubs/hadley-rear-silver-157mm-x-12mm-thru-axle-hub"),
-  h20: src("Dealer listing, Balle Racing (Center Lock)", "https://www.balleracing.com/hadley-xd-driver-148mm-x-12mm-boost-rear-hubs/black-boost-center-lock-xd-driver-148mm-x-12mm"),
+  h19: src("Hadley's retail site, Balle Racing (6-bolt)", "https://www.balleracing.com/hadley-157mm-x-12mm-thru-axle-rear-hubs/hadley-rear-silver-157mm-x-12mm-thru-axle-hub"),
+  h20: src("Hadley's retail site, Balle Racing (Center Lock)", "https://www.balleracing.com/hadley-148mm-x-12mm-boost-rear-hubs/silver-boost-center-lock-148mm-x-12mm-shimano-hg"),
   h21: src("OneUp product page", "https://www.oneupcomponents.com/products/rear-hub"),
   h22: src("OneUp product page", "https://www.oneupcomponents.com/products/rear-hub-157x12"),
   h23: KOM, h24: KOM,
   h26: src("DMR Zone product page", "https://dmrbikes.com/products/dmr-zone-super-boost-rear-hub"),
-  h27: src("DMR Zone product page (no link on record)"),
-  h28: DT, h29: DT,
+  h27: src("Dealer listing, Winstanleys Bikes (DMR no longer lists it)", "https://winstanleysbikes.co.uk/dmr-zone-rear-hub"),
+  h28: src("Velodrop hub chart (350 from 2021)", "https://velodrop.com/resources/hubs/dt-swiss-mtb-classic-hub-dimensions/"),
+  h29: DT,
   h30: E13, h31: E13,
 };
 
@@ -170,10 +174,7 @@ export const REFERENCE_RIDER_WEIGHT_KG = 82;
 // further under both lines. The rim radius correction of Dec 11 2026
 // (ERD/2 + 3.5 mm in place of + 11 mm) raised them again, to 39.6 / 47.3
 // kgf at 28 spokes and 43.9 / 52.5 kgf at 32; the factor was left as it
-// was, so the scripted rides did not change. On Dec 21 2026 the CK
-// Centerlock 157x12 took Chris King's published flange offsets (DS 28.6,
-// NDS 42.6 mm, in place of 28.8 / 40.3), which puts the 157 at 45.4 kgf
-// (28 spokes) and 50.5 kgf (32); the factor again stayed as it was.
+// was, so the scripted rides did not change.
 export const RIDE_LOAD_SCALE = 1.08;
 
 // Illustrative ride-load profiles used on the SIMULATION tab. Each has a

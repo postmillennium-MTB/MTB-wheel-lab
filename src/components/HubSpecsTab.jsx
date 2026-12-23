@@ -281,7 +281,7 @@ function HubSpecsTab({ spokes, erd, rimLabel, current, onCompare }) {
         </section>
         <section>
           <h2>Where the numbers come from</h2>
-          <p>The four geometry numbers are the Lab's own hub list, the same one every other tab uses. They are published specs. None were measured with calipers. The last column links each hub to the maker's own page or drawing with those numbers. Two exceptions: the Hadley hubs link to a dealer's listing, because no page by Hadley was found, and the DMR Zone 148 has no link on record.</p>
+          <p>The four geometry numbers are the Lab's own hub list, the same one every other tab uses. They are published specs. None were measured with calipers. The last column links each hub to the maker's own page or drawing with those numbers, with three exceptions. Hadley has no website, so its hubs link to the shop that sells them. DMR no longer lists the Zone 148, so it links to a dealer. The DT Swiss 350 148 links to a published hub chart.</p>
           <p>Disc mount is filled in only where the hub's name states it. Some brands publish different flange diameters for 6-bolt and Center Lock versions of the same hub, so for the unlabelled rows, check the mount on the linked source before relying on the numbers for a build.</p>
         </section>
         <section>
