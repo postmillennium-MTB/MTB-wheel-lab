@@ -75,6 +75,11 @@ numbers as the Python, to floating-point precision.
 the engine, trimmed to the outputs it shows; that repo's CI checks the copy
 computes the same numbers as the core's.
 
+The method is Matthew Ford's, from his thesis:
+
+> Ford, M.T. (2018). *Reinventing the Wheel: Stress Analysis, Stability, and
+> Optimization of the Bicycle Wheel.* PhD thesis, Northwestern University.
+
 Lateral strength (`F_lat`, the sideways load at which the first spoke goes
 slack) and buckling tension come from Ford's fully-discrete-spoke Mode
 Matrix, where each spoke sits at its own position around the rim and
