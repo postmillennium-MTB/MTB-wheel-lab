@@ -76,6 +76,12 @@ for (const name of tabNames) {
     const rows = dom.window.document.querySelectorAll('table[aria-label="Hub specifications"] tbody tr');
     if (rows.length !== 30) fail(`HUB SPECS should list all 30 hubs, found ${rows.length} rows.`);
     if (/NaN|Infinity/.test(rows[0].parentElement.textContent)) fail("HUB SPECS table contains NaN/Infinity.");
+    // Every hub names its source and links to it.
+    const cells = [...rows].map((r) => r.querySelector("td.src"));
+    const unnamed = cells.filter((c) => !c || /not recorded/i.test(c.textContent));
+    if (unnamed.length) fail(`${unnamed.length} HUB SPECS rows have no source.`);
+    const links = cells.map((c) => c.querySelector("a")).filter((a) => a && a.href.startsWith("https://"));
+    if (links.length !== 30) fail(`HUB SPECS should link 30 sources, found ${links.length}.`);
   }
   if (name === "INSIGHTS") {
     // Four study-labelled sections, each naming its study, with charts and no NaN.

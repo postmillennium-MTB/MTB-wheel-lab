@@ -134,7 +134,7 @@ and 130.0 N/mm, F_rad 196 and 209 kgf, at 29–33% of buckling tension.
 Since November 12, 2026 the default build is the one the 148 vs 157 widget
 opens on, so a reader moving between the two tools sees the same wheel: the
 CK Centerlock pair, 29", 32 spokes, 120 kgf drive-side tension. It reads
-F_lat 43.9 and 50.5 kgf, K_lat 130.2 and 172.2 N/mm, F_rad 214 and 218 kgf. (On 2026-12-21 the CK Centerlock 157x12 took Chris King's published flange offsets, DS 28.6 and NDS 42.6 mm in place of 28.8 and 40.3; before that the 157 read 52.5 kgf, 161.8 N/mm and 228 kgf.) The SIMULATION tab's
+F_lat 43.9 and 52.5 kgf, K_lat 130.2 and 161.8 N/mm, F_rad 214 and 228 kgf. The SIMULATION tab's
 illustrative ride loads were rescaled with the rim change (see
 `RIDE_LOAD_SCALE` in `src/data.js`) so they keep the same relation to the
 default build's lateral strength.
@@ -169,30 +169,38 @@ differ by a few millimetres (the two 29" figures above are 6 mm apart, which
 moves F_lat about 1.3% and lateral stiffness about 3%). Until November 2026
 the table read 534 / 559 / 600 / 667 mm with no source recorded.
 
-Across the 30 hubs in the catalogue (`src/data.js`) at standard build conditions (29 in, 32H, 2.0 mm spokes, 100 kgf DS tension, the measured TK540 rim), K_lat ranges from **105.9 to 144.8 N/mm for 148** builds and **122.1 to 176.7 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
+Across the 30 hubs in the catalogue (`src/data.js`) at standard build conditions (29 in, 32H, 2.0 mm spokes, 100 kgf DS tension, the measured TK540 rim), K_lat ranges from **105.9 to 144.8 N/mm for 148** builds and **122.1 to 177.7 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
 
 ### Where the hub dimensions come from
 
-For 14 of the 30 hubs, the flange offsets and diameters in `src/data.js` were read from these
-manufacturer documents (the HUB SPECS tab names the source for each hub).
-The other 16 hubs (Onyx, Spank, Project 321, Industry Nine, Hadley, Erase)
-were compiled from manufacturer specifications without the source file being
-recorded. The same table, with notes on each source, is in
-wheel-comparison-widget2's README ("Primary source documents").
+The flange offsets and diameters in `src/data.js` come from these documents:
+the maker's own for 27 of the 30 hubs, Hadley's retail site for the two Hadley
+hubs (Hadley has no website of its own), and a published hub chart for the DT
+Swiss 350 148. The HUB SPECS tab names and links the source beside each hub
+(`HUB_SOURCES` in `src/data.js`). The same table, with notes on each source, is
+in wheel-comparison-widget2's README ("Primary source documents"). All 30 hubs
+are compared with their first source, and with a second one where one was found,
+in wheel-physics-core's `validation/hub-double-check-2026-12-22/`.
 
 | Source | Covers | Link |
 |---|---|---|
 | KOM, *2023v8.0 Hub Spoke Offset, Pitch Circle Diameter and Spoke Seat Offset for KOM Xeno Hubs* | Both KOM Xeno entries | [PDF](https://a57737a1-faee-44f3-9d3e-369eef96078a.filesusr.com/ugd/f3b2d6_b44b975756194f24bea35c5b5da6b68a.pdf?index=true) |
 | Hope Technology, *Pro5 PCD — J-Bend, 2025* | Both Hope Pro5 entries | [PDF](https://www.hopetech.com/webtop/modules/_repository/1/documents/Pro5_PCD_J_Bend_2025.pdf) |
-| DT Swiss, 350 hub data via the DT spoke calculator | Both DT Swiss 350 entries | [spokes-calculator.dtswiss.com](https://spokes-calculator.dtswiss.com) |
-| DMR Bikes, Zone rear hub product pages | Both DMR Zone entries | [157 Super Boost](https://dmrbikes.com/products/dmr-zone-super-boost-rear-hub) |
+| DT Swiss, 350 hub data via the DT spoke calculator | DT Swiss 350 157 entry (the version from 2021) | [spokes-calculator.dtswiss.com](https://spokes-calculator.dtswiss.com) |
+| Velodrop, *DT Swiss MTB Classic Hub Dimensions*, "2021+" row | DT Swiss 350 148 entry (the version from 2021) | [chart](https://velodrop.com/resources/hubs/dt-swiss-mtb-classic-hub-dimensions/); same figures at [Fair Wheel Bikes](https://www.fairwheelbikes.com/dt-swiss-350-j-bend-boost-disc-rear-hub.html) |
+| DMR Bikes, Zone rear hub product pages | Both DMR Zone entries | [157 Super Boost](https://dmrbikes.com/products/dmr-zone-super-boost-rear-hub). DMR no longer lists the 148; [Winstanleys Bikes](https://winstanleysbikes.co.uk/dmr-zone-rear-hub) gives both |
 | OneUp Components, rear hub product pages | OneUp 148 entry / OneUp 157 entry | [148x12](https://www.oneupcomponents.com/products/rear-hub) · [157x12](https://www.oneupcomponents.com/products/rear-hub-157x12) |
 | e*thirteen, *Sidekick Hub Dimensions for Wheelbuilding* | Both e*thirteen Sidekick entries | [support.ethirteen.com](https://support.ethirteen.com/hc/en-us/articles/29875435477787-Sidekick-Hub-Dimensions-for-Wheelbuilding) |
-| Chris King, rear hub product pages ("Rear hub specs for wheel building") | Both CK Centerlock entries | [Boost 148](https://chrisking.com/products/boost-centerlock-rear) · [Super Boost 157](https://chrisking.com/products/superboost-centerlock-rear) |
+| Chris King, *Boost Gen4 Hubsets* manual | Both CK Centerlock entries | [PDF, page 21 (157) and 22 (148)](https://cdn.shopify.com/s/files/1/2920/2114/files/Chrisking_Boost_manual_r2.pdf?v=1738712697#page=21), from the [support page](https://chrisking.com/pages/support). The [148 product page](https://chrisking.com/products/boost-centerlock-rear) agrees; the [157 product page](https://chrisking.com/products/superboost-centerlock-rear) says 28.6 / 42.6 mm DS / NDS instead of 28.8 / 40.3 |
+| Onyx, rear hub product pages (Center Lock versions) | All three Onyx entries | [MFU 148](https://onyxrp.com/store/mtb-hubs/onyx-mtb-mfu-boost-cl-ms-148-12-thru-bolt-rear-hub/) · [MFU 157](https://onyxrp.com/store/mtb-hubs/downhill-superboost-bike-hubs/onyx-mtb-mfu-cl-ms-157-12-thru-bolt-rear-hub/) · [Vesper 157](https://onyxrp.com/store/mtb-hubs/downhill-superboost-bike-hubs/onyx-vesper-mtb-dh-cl-ms-157-12-thru-bolt-rear-hub/) |
+| Spank, *Hex-Drive Hubs Dimensions* | Both Spank Hex J-Type entries | [PDF](https://cdn.shopify.com/s/files/1/2363/5997/files/SPANK_IND_-_HEX_DRIVE_HUBS_Dimensions.pdf?v=1616377620), from the [product page](https://spank-ind.com/products/spank-hex-j-type-rear-hub) |
+| Project 321, *G3 & RG3 Hub Dimension Chart* | Both Project 321 G3 entries | [PDF](https://cdn.shopify.com/s/files/1/0692/1273/3715/files/G3-RG3-Hub-Dimensions.pdf?v=1773754986), from the [technical guides](https://project321.com/pages/technical-guides) |
+| Industry Nine, *Mountain 6 Bolt Rear* | Both I9 Hydra 6-Bolt entries | [PDF](https://cdn.shopify.com/s/files/1/0662/2124/4610/files/6bmtnrr-112022.pdf), from [Hydra support](https://industrynine.com/pages/support-hydra) |
+| Industry Nine, *Mountain Centerlock Rear* | Both I9 Hydra Centerlock entries | [PDF](https://cdn.shopify.com/s/files/1/0662/2124/4610/files/clmtnrr.pdf), from [Hydra support](https://industrynine.com/pages/support-hydra) |
+| Industry Nine, *1/1 Mountain 6 Bolt Rear* | I9 1/1 148 entry | [PDF](https://cdn.shopify.com/s/files/1/0662/2124/4610/files/1-1mtn6brr.pdf), from [1/1 support](https://industrynine.com/pages/support-1-1) |
+| Erase, *Geometry Chart*, V2 J-Bend MTB IS | Both Erase entries | [erasecomponents.com](https://www.erasecomponents.com/geometrychart) |
+| Balle Racing, Hadley's retail site | Both Hadley entries | [148 Center Lock](https://www.balleracing.com/hadley-148mm-x-12mm-boost-rear-hubs/silver-boost-center-lock-148mm-x-12mm-shimano-hg) · [157 6-bolt](https://www.balleracing.com/hadley-157mm-x-12mm-thru-axle-rear-hubs/hadley-rear-silver-157mm-x-12mm-thru-axle-hub) |
 
-The Chris King Centerlock 157x12 moved to the dimensions on its Chris King
-page on 2026-12-21 (DS 28.6, NDS 42.6 mm, in place of 28.8 / 40.3); see
-wheel-physics-core's `validation/input-check-2026-12-21/`.
 
 ### Does the ratio change with wheel size (27.5" vs 29")?
 
@@ -200,12 +208,13 @@ Yes, but only very slightly — wheel size is a minor, second-order effect on th
 
 | Hub | 26" | 27.5" | 29" | 32" | spread |
 |---|---|---|---|---|---|
-| CK Centerlock 157x12 | 67.61% | 67.57% | 67.51% | 67.46% | 0.15 pp |
+| CK Centerlock 157x12 | 71.87% | 71.83% | 71.78% | 71.74% | 0.13 pp |
 | Project 321 G3 157x12 | 83.25% | 83.22% | 83.19% | 83.16% | 0.09 pp |
 | DMR Zone Centerlock 148x12 | 55.66% | 55.62% | 55.58% | 55.53% | 0.13 pp |
 
 (32H, 2.0 mm spokes, 100 kgf DS, sourced ERDs, re-run 2026-12-11 with the
-rim radius at ERD/2 + 3.5 mm. Project 321 G3 157x12 reads higher than the 81.6% this table
+rim radius at ERD/2 + 3.5 mm; the CK row on 2026-12-23 with its current dimensions.
+Project 321 G3 157x12 reads higher than the 81.6% this table
 showed before the October 2026 correction to that hub's offsets.)
 
 So going from 27.5" to 29" moves the ratio by roughly 0.04 percentage points — essentially nothing next to the tens-of-points spread you see just from switching hubs. The mechanism is real (larger wheel radius → both spoke bracing angles shrink slightly, and they don't shrink at exactly the same rate when the two flanges differ in offset or PCD, so the ratio drifts a hair), but it's swamped by hub geometry.
@@ -221,7 +230,7 @@ Worth noting: wheel size matters much more for the other three metrics — K_lat
 | SIMULATION | Four named hits (rock strike, huck to flat, rock garden, cased a double) on the chosen hub's load envelope, the two builds' strength metrics, and a slow-motion single impact. Stiffness and strength come from the engine; the hit sizes are estimates, and the tab says so. |
 | DEEP DIVE | The load envelope (below), a deflection curve, a spoke tension histogram and an S-N fatigue curve. The softening past first slack and the fatigue curve are estimates, not engine outputs, and the tab says so. |
 | TENSION BALANCE | NDS/DS tension balance for every hub in the catalogue, with the rim-offset slider applied. |
-| HUB SPECS | Sortable spec sheet of all 30 hubs: the measured flange offsets and diameters, plus flange spacing, bracing angles and tension balance derived from them. |
+| HUB SPECS | Sortable spec sheet of all 30 hubs: the published flange offsets and diameters with a link to each source, plus flange spacing, bracing angles and tension balance derived from them. |
 | TORSION | Pedal and brake torque. A torque spoke ring (strength: each spoke's tension under a torque, up to first slack) and wind-up stiffness (stiffness: torque per degree of rim rotation, collapsed by default). |
 | INSIGHTS | Four further results, each with its study cited in MLA style and an EQUATION button: spokes sharing a hit (Ford, after Hetényi, Smith, and Pippard & Francis), tension softening of lateral stiffness (Ford), per-shape buckling tension (Ford, Papadopoulos & Balogun 2016), and spoke pitch with a playable keyboard (Allen, *Bike Tech*, 1984). |
 
