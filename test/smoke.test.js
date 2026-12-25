@@ -315,4 +315,23 @@ if (dom4Error || selects4[0] !== "h6" || selects4[1] !== "h7" ||
 }
 dom4.window.close();
 
-console.log("Smoke test passed: app mounted, every tab rendered, the spoke ring and load envelope drew, the hub diagram follows the dropdown, rim offset reaches COMPARE, tab switches update the URL hash, a URL hash opens directly on that tab, a build link restores the build and Quick compare hands it back, a mangled link falls back to defaults, and Matthew Ford's license notice is in the page.");
+// A 32" link without a tension opens at 120 kgf, the same default as every
+// other size and as the 148 vs 157 widget (defaultTensionFor there).
+const dom5 = new JSDOM(html, {
+  url: "https://example.com/wheel-lab/#compare&w1=32",
+  runScripts: "dangerously", resources: "usable",
+});
+dom5.window.ResizeObserver = ResizeObserverStub;
+dom5.window.HTMLElement.prototype.getBoundingClientRect = () => ({
+  width: 600, height: 400, top: 0, left: 0, right: 600, bottom: 400, x: 0, y: 0, toJSON() {},
+});
+await new Promise((resolve) => setTimeout(resolve, 300));
+if (!/(^|&)w1=32(&|$)/.test(dom5.window.location.hash.slice(1)) || !/(^|&)td1=120(&|$)/.test(dom5.window.location.hash.slice(1))) {
+  console.error(`Smoke test FAILED: a 32" wheel should open at 120 kgf like the widget, got hash "${dom5.window.location.hash}".`);
+  dom5.window.close();
+  process.exit(1);
+}
+dom5.window.close();
+
+
+console.log("Smoke test passed: app mounted, every tab rendered, the spoke ring and load envelope drew, the hub diagram follows the dropdown, rim offset reaches COMPARE, tab switches update the URL hash, a URL hash opens directly on that tab, a build link restores the build and Quick compare hands it back, a mangled link falls back to defaults, a 32-inch wheel opens at 120 kgf like the widget, and Matthew Ford's license notice is in the page.");

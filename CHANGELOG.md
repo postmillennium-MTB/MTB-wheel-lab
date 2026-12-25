@@ -3,6 +3,23 @@
 Wheel-strength figures come from Matthew Ford's Mode Matrix method (Ford 2018,
 PhD thesis, Northwestern) via wheel-physics-core. Newest first.
 
+## 2026-12-25
+
+- 32" wheels open at 120 kgf drive-side tension, like every other size and
+  like the 148 vs 157 widget (since 2026-12-14). They opened at 100 kgf, a
+  default from the placeholder rim, when 120 kgf brought 32" wheels near
+  buckling. On the measured TK540 rim a 32" build at 120 kgf uses at most 46%
+  of its buckling tension, and every hub is 14-17% stronger laterally at 120
+  than at 100 (default pair at 32": 39.8 / 47.9 kgf, was 34.4 / 41.1).
+  A tension set by hand or in a link is kept as before.
+- README: the catalogue's lateral stiffness range is now quoted at the tool's
+  default 120 kgf (102.1-141.5 N/mm for 148, 118.1-174.1 for 157); it was
+  quoted at 100 kgf (105.9-144.8, 122.1-177.7). Added a note that every build
+  is laced 3-cross. Both from an outside review checked in wheel-physics-core
+  `validation/audit-check-2026-12-25/`.
+- Fallback rim diameter, used only if a wheel size had no ERD, is 605 mm (the
+  sourced 29" figure); it was 600, the old unsourced one. No visible change.
+
 ## 2026-12-23
 
 - CK Centerlock 157x12 back to 28.8 / 40.3 mm DS / NDS (28.6 / 42.6 since
