@@ -5,6 +5,11 @@ PhD thesis, Northwestern) via wheel-physics-core. Newest first.
 
 ## 2026-12-25
 
+- "Quick compare" opens the widget at its current page,
+  `postmillenniumrenaissance.com/wheel-compare/`, not `/wheel-comparison-widget2/`
+  (the address before the page moved on 2026-12-22; it still redirects with the
+  build). The link comes from wheel-physics-core's `js/build-link.js`, so the
+  engine pin moves to that change (core #45). No physics change.
 - 32" wheels open at 120 kgf drive-side tension, like every other size and
   like the 148 vs 157 widget (since 2026-12-14). They opened at 100 kgf, a
   default from the placeholder rim, when 120 kgf brought 32" wheels near
