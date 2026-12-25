@@ -92,6 +92,13 @@ one. With the measured rim below, no hub in the catalogue gets there inside
 the tension slider's range (the closest, a 32" wheel with 36 spokes at
 125 kgf, sits at 48% of its buckling tension), but the guard stays.
 
+Every build is laced 3-cross on both sides (the engine fixes it; there is no
+lacing control). Many MTB rear wheels are laced 2-cross on one or both sides.
+On the default pair, 2-cross reads about 9% higher in lateral stiffness and
+about 2.5-2.7% higher in lateral strength, with tension balance almost
+unchanged (wheel-physics-core `validation/audit-check-2026-12-25/`). Spokes
+are straight-gauge, one diameter per side.
+
 ### The rim
 
 Every build in the Lab uses one rim, held constant so that the comparisons
@@ -169,7 +176,7 @@ differ by a few millimetres (the two 29" figures above are 6 mm apart, which
 moves F_lat about 1.3% and lateral stiffness about 3%). Until November 2026
 the table read 534 / 559 / 600 / 667 mm with no source recorded.
 
-Across the 30 hubs in the catalogue (`src/data.js`) at standard build conditions (29 in, 32H, 2.0 mm spokes, 100 kgf DS tension, the measured TK540 rim), K_lat ranges from **105.9 to 144.8 N/mm for 148** builds and **122.1 to 177.7 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
+Across the 30 hubs in the catalogue (`src/data.js`) at standard build conditions (29 in, 32H, 2.0 mm spokes, 120 kgf DS tension, the measured TK540 rim), K_lat ranges from **102.1 to 141.5 N/mm for 148** builds and **118.1 to 174.1 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
 
 ### Where the hub dimensions come from
 
