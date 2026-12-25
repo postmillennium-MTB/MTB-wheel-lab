@@ -276,7 +276,7 @@ if (dom3.window.location.hash !== "#compare&h1=h28&h2=h29&w1=32&td1=100&ns=36") 
 }
 const quick = [...dom3.window.document.querySelectorAll("a")].find((a) => a.textContent.includes("Quick compare"));
 if (!quick) fail3('could not find the "Quick compare" link on the COMPARE tab.');
-const wantQuick = "https://www.postmillenniumrenaissance.com/wheel-comparison-widget2/#h1=h28&h2=h29&w1=32&w2=32&td1=100&td2=100&ns=36";
+const wantQuick = "https://www.postmillenniumrenaissance.com/wheel-compare/#h1=h28&h2=h29&w1=32&w2=32&td1=100&td2=100&ns=36";
 if (quick.href !== wantQuick) fail3(`Quick compare link should be ${wantQuick}, got ${quick.href}.`);
 // The FAILURE MAP draws on the COMPARE tab once the engine sweeps finish
 // (they run after first paint so the tab is not blocked).

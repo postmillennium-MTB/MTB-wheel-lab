@@ -6,6 +6,6 @@
     "dataset": "node build_dataset.js > dataset.json"
   },
   "dependencies": {
-    "wheel-physics-core": "github:postmillennium-MTB/wheel-physics-core#0a635b01f87209e80930a1fad11a47cf9ca9d3f4"
+    "wheel-physics-core": "github:postmillennium-MTB/wheel-physics-core#994be464b44ba235f219056cf7276ab3ef2da104"
   }
 }
