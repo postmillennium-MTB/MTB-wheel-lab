@@ -325,7 +325,11 @@ dom5.window.ResizeObserver = ResizeObserverStub;
 dom5.window.HTMLElement.prototype.getBoundingClientRect = () => ({
   width: 600, height: 400, top: 0, left: 0, right: 600, bottom: 400, x: 0, y: 0, toJSON() {},
 });
-await new Promise((resolve) => setTimeout(resolve, 300));
+// The address bar is rewritten after first render; give a slow CI runner up
+// to 5 s before reading it.
+for (let i = 0; i < 50 && !/(^|&)td1=/.test(dom5.window.location.hash); i++) {
+  await new Promise((resolve) => setTimeout(resolve, 100));
+}
 if (!/(^|&)w1=32(&|$)/.test(dom5.window.location.hash.slice(1)) || !/(^|&)td1=120(&|$)/.test(dom5.window.location.hash.slice(1))) {
   console.error(`Smoke test FAILED: a 32" wheel should open at 120 kgf like the widget, got hash "${dom5.window.location.hash}".`);
   dom5.window.close();
