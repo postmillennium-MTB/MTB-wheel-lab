@@ -609,3 +609,11 @@ dependency bump. The regression analysis pins the same commit in
 `analysis/wheel-strength-regression/package.json`; move both, and regenerate
 its files as that folder's README describes. `npm test` fails until they
 agree.
+
+## License
+
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
+
+The wheel-strength model follows the work of Matthew Ford (PhD thesis, Northwestern University, 2018, and his bike-wheel-calc library, https://github.com/dashdotrobot/bike-wheel-calc, MIT License, Copyright (c) 2015 Matthew Ford). That work is his, keeps its own license, and is not covered by this notice.
+
+Code, data, studies and images by others stay with their owners, under their own licenses. See [LICENSE](LICENSE).
