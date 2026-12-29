@@ -17,7 +17,7 @@ const HTML_HEAD = `<!DOCTYPE html>
     #root { min-height: 100vh; }
   </style>
 <style>/* PMR rights notice. Colors come from the page, so every theme works. Link tap areas are expanded to 40px by ::after. */
-.pmr-license{box-sizing:border-box;position:relative;z-index:1;clear:both;width:100%;margin:24px 0 0;padding:10px 16px 14px;border-top:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-family:inherit;font-size:12px;line-height:20px;text-align:center;letter-spacing:normal;text-transform:none}
+.pmr-license{box-sizing:border-box;position:relative;z-index:1;clear:both;width:100%;margin:24px 0 0;padding:10px 16px 14px;border-top:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-family:"Space Grotesk",system-ui,sans-serif;font-size:12px;line-height:20px;text-align:center;letter-spacing:normal;text-transform:none}
 .pmr-license p{margin:0 auto;padding:0;max-width:none;font:inherit;color:inherit}
 .pmr-license a{position:relative;display:inline;color:inherit;text-decoration:underline}
 .pmr-license a::after{content:"";position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}</style>
