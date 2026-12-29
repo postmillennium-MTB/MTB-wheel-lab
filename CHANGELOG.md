@@ -3,6 +3,13 @@
 Wheel-strength figures come from Matthew Ford's Mode Matrix method (Ford 2018,
 PhD thesis, Northwestern) via wheel-physics-core. Newest first.
 
+## 2026-12-29
+
+- Rights notice added: the page footer, a comment at the top of the page,
+  `LICENSE` and the README now say Post Millennium Renaissance's own work here is
+  all rights reserved. Matthew Ford's MIT notice is unchanged. No numbers
+  changed.
+
 ## 2026-12-25
 
 - "Quick compare" opens the widget at its current page,
